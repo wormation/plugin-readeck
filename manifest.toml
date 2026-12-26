@@ -1,0 +1,42 @@
+id = "readeck"
+version = "0.1.0"
+protocol = "0.3.0"
+kinds = ["readeck.api", "readeck.files"]
+hosts = []
+hosts_from_credentials = true
+tenant_hosts = true
+icon = "plugin:readeck"
+
+[icons]
+readeck = "assets/readeck.svg"
+
+[[credential_types]]
+id = "connection"
+label = "Readeck API"
+expose = true
+service_url = { label = "Readeck API base URL", path = true, placeholder = "https://reader.example.org/api", description = "Include any reverse proxy prefix and the final /api. Use HTTPS." }
+fields = [{ name = "token", label = "API token", secret = true, description = "Create a token in your Readeck profile. Paste just the token, without Bearer." }]
+auth = { kind = "bearer", token = "token" }
+test_path = "/profile"
+
+[[credential_bindings]]
+type = "connection"
+kinds = ["readeck.api", "readeck.files"]
+required = true
+
+[execution."readeck.api"]
+automatic_retry = false
+requires = [
+  "batch", "expressions", "http", "dependent-choices", "paged-reads",
+  "choices:bookmarkId", "choices:bookmarkFilter", "choices:syncIds",
+  "choices:collectionId", "choices:collection", "choices:annotationId",
+  "choices:labelName", "choices:labelFilter", "choices:labels", "choices:collection_labels",
+  "choices:add_labels", "choices:remove_labels",
+]
+
+[execution."readeck.files"]
+automatic_retry = false
+requires = [
+  "expressions", "http", "dependent-choices", "choices:bookmarkId",
+  "binary-upload", "binary-upload-form-data", "binary-download",
+]

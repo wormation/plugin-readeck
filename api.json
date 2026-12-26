@@ -1,0 +1,697 @@
+{
+  "GET /info": {},
+  "POST /oauth/client": {
+    "client_name": {
+      "maxLength": 128,
+      "type": "string",
+      "required": true
+    },
+    "client_uri": {
+      "maxLength": 256,
+      "format": "uri",
+      "type": "string",
+      "required": true
+    },
+    "logo_uri": {
+      "maxLength": 8192,
+      "format": "uri",
+      "type": "string"
+    },
+    "software_id": {
+      "maxLength": 128,
+      "type": "string",
+      "required": true
+    },
+    "software_version": {
+      "maxLength": 64,
+      "type": "string",
+      "required": true
+    },
+    "redirect_uris": {
+      "type": "array"
+    },
+    "token_endpoint_auth_method": {
+      "enum": [
+        "none"
+      ],
+      "type": "string"
+    },
+    "grant_types": {
+      "type": "array",
+      "enum": [
+        "authorization_code",
+        "urn:ietf:params:oauth:grant-type:device_code"
+      ]
+    },
+    "response_types": {
+      "type": "array",
+      "enum": [
+        "code"
+      ]
+    }
+  },
+  "POST /oauth/token": {},
+  "POST /oauth/device": {
+    "client_id": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    }
+  },
+  "POST /oauth/revoke": {
+    "token": {
+      "maxLength": 64,
+      "type": "string",
+      "required": true
+    }
+  },
+  "GET /profile": {},
+  "GET /bookmarks": {
+    "limit": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    },
+    "sort": {
+      "type": "array",
+      "enum": [
+        "created",
+        "-created",
+        "domain",
+        "-domain",
+        "duration",
+        "-duration",
+        "published",
+        "-published",
+        "site",
+        "-site",
+        "title",
+        "-title",
+        "random"
+      ]
+    },
+    "seed": {
+      "minimum": 0,
+      "maximum": 999999,
+      "type": "integer"
+    },
+    "search": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string"
+    },
+    "lang": {
+      "type": "string"
+    },
+    "type": {
+      "type": "array",
+      "enum": [
+        "article",
+        "photo",
+        "video"
+      ]
+    },
+    "labels": {
+      "type": "string"
+    },
+    "is_loaded": {
+      "type": "boolean"
+    },
+    "has_errors": {
+      "type": "boolean"
+    },
+    "has_labels": {
+      "type": "boolean"
+    },
+    "has_notes": {
+      "type": "boolean"
+    },
+    "is_marked": {
+      "type": "boolean"
+    },
+    "is_archived": {
+      "type": "boolean"
+    },
+    "range_start": {
+      "type": "string"
+    },
+    "range_end": {
+      "type": "string"
+    },
+    "read_status": {
+      "type": "array",
+      "enum": [
+        "unread",
+        "reading",
+        "read"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "collection": {
+      "type": "string"
+    }
+  },
+  "POST /bookmarks": {
+    "url": {
+      "maxLength": 1024,
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "labels": {
+      "type": "array"
+    },
+    "created": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "html": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "GET /bookmarks/{id}": {},
+  "PATCH /bookmarks/{id}": {
+    "title": {
+      "maxLength": 1024,
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "site_name": {
+      "type": "string"
+    },
+    "authors": {
+      "type": "array"
+    },
+    "published": {
+      "format": "date-time",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lang": {
+      "type": "string"
+    },
+    "text_direction": {
+      "enum": [
+        "ltr",
+        "rtl"
+      ],
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "is_marked": {
+      "type": "boolean"
+    },
+    "is_archived": {
+      "type": "boolean"
+    },
+    "is_deleted": {
+      "type": "boolean"
+    },
+    "read_progress": {
+      "minimum": 0,
+      "maximum": 100,
+      "type": "integer"
+    },
+    "read_anchor": {
+      "maxLength": 256,
+      "type": "string"
+    },
+    "labels": {
+      "type": "array"
+    },
+    "add_labels": {
+      "type": "array"
+    },
+    "remove_labels": {
+      "type": "array"
+    }
+  },
+  "DELETE /bookmarks/{id}": {},
+  "GET /bookmarks/{id}/article": {},
+  "GET /bookmarks/{id}/article.{format}": {},
+  "GET /bookmarks/{id}/share/link": {
+    "with_notes": {
+      "type": "boolean"
+    }
+  },
+  "POST /bookmarks/{id}/share/email": {
+    "email": {
+      "maxLength": 128,
+      "format": "email",
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "html",
+        "epub"
+      ],
+      "type": "string"
+    },
+    "with_notes": {
+      "type": "boolean"
+    }
+  },
+  "GET /bookmarks/labels": {},
+  "GET /bookmarks/labels?name={name}": {},
+  "PATCH /bookmarks/labels?name={name}": {
+    "name": {
+      "type": "string"
+    }
+  },
+  "DELETE /bookmarks/labels?name={name}": {},
+  "GET /bookmarks/annotations": {
+    "limit": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    }
+  },
+  "GET /bookmarks/{id}/annotations": {},
+  "POST /bookmarks/{id}/annotations": {
+    "start_selector": {
+      "maxLength": 256,
+      "type": "string",
+      "required": true
+    },
+    "start_offset": {
+      "minimum": 0,
+      "type": "integer",
+      "required": true
+    },
+    "end_selector": {
+      "maxLength": 256,
+      "type": "string",
+      "required": true
+    },
+    "end_offset": {
+      "minimum": 0,
+      "type": "integer",
+      "required": true
+    },
+    "color": {
+      "maxLength": 32,
+      "type": "string",
+      "required": true
+    }
+  },
+  "PATCH /bookmarks/{id}/annotations/{annotation_id}": {
+    "color": {
+      "maxLength": 32,
+      "type": "string",
+      "required": true
+    }
+  },
+  "DELETE /bookmarks/{id}/annotations/{annotation_id}": {},
+  "GET /bookmarks/collections": {
+    "limit": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    }
+  },
+  "POST /bookmarks/collections": {
+    "name": {
+      "maxLength": 128,
+      "type": "string",
+      "required": true
+    },
+    "is_pinned": {
+      "type": "boolean"
+    },
+    "is_deleted": {
+      "type": "boolean"
+    },
+    "search": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string"
+    },
+    "type": {
+      "type": "array",
+      "enum": [
+        "article",
+        "photo",
+        "video"
+      ]
+    },
+    "labels": {
+      "type": "string"
+    },
+    "read_status": {
+      "type": "array",
+      "enum": [
+        "unread",
+        "reading",
+        "read"
+      ]
+    },
+    "is_marked": {
+      "type": "boolean"
+    },
+    "is_archived": {
+      "type": "boolean"
+    },
+    "range_start": {
+      "type": "string"
+    },
+    "range_end": {
+      "type": "string"
+    }
+  },
+  "GET /bookmarks/collections/{id}": {},
+  "PATCH /bookmarks/collections/{id}": {
+    "name": {
+      "maxLength": 128,
+      "type": "string",
+      "required": true
+    },
+    "is_pinned": {
+      "type": "boolean"
+    },
+    "is_deleted": {
+      "type": "boolean"
+    },
+    "search": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string"
+    },
+    "type": {
+      "type": "array",
+      "enum": [
+        "article",
+        "photo",
+        "video"
+      ]
+    },
+    "labels": {
+      "type": "string"
+    },
+    "read_status": {
+      "type": "array",
+      "enum": [
+        "unread",
+        "reading",
+        "read"
+      ]
+    },
+    "is_marked": {
+      "type": "boolean"
+    },
+    "is_archived": {
+      "type": "boolean"
+    },
+    "range_start": {
+      "type": "string"
+    },
+    "range_end": {
+      "type": "string"
+    }
+  },
+  "DELETE /bookmarks/collections/{id}": {},
+  "POST /bookmarks/import/browser": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "data": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/import/csv": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "data": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/import/goodlinks": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "data": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/import/pinboard": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "data": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/import/linkwarden": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "data": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/import/pocket-file": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "data": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/import/readwise": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "data": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/import/text": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "data": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/import/wallabag": {
+    "label": {
+      "maxLength": 128,
+      "type": "string"
+    },
+    "ignore_duplicates": {
+      "type": "boolean"
+    },
+    "archive": {
+      "type": "boolean"
+    },
+    "mark_read": {
+      "type": "boolean"
+    },
+    "url": {
+      "maxLength": 128,
+      "format": "uri",
+      "type": "string",
+      "required": true
+    },
+    "username": {
+      "maxLength": 256,
+      "type": "string",
+      "required": true
+    },
+    "password": {
+      "type": "string",
+      "required": true
+    },
+    "client_id": {
+      "maxLength": 256,
+      "type": "string",
+      "required": true
+    },
+    "client_secret": {
+      "maxLength": 256,
+      "type": "string",
+      "required": true
+    }
+  },
+  "GET /bookmarks/sync": {
+    "since": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "POST /bookmarks/sync": {
+    "id": {
+      "type": "array"
+    },
+    "sort": {
+      "type": "array",
+      "enum": [
+        "created",
+        "-created",
+        "updated",
+        "-updated"
+      ]
+    },
+    "with_json": {
+      "type": "boolean"
+    },
+    "with_html": {
+      "type": "boolean"
+    },
+    "with_markdown": {
+      "type": "boolean"
+    },
+    "with_resources": {
+      "type": "boolean"
+    },
+    "resource_prefix": {
+      "maxLength": 128,
+      "type": "string"
+    }
+  },
+  "GET /cookbook/extract": {
+    "url": {
+      "maxLength": 1024,
+      "format": "uri",
+      "type": "string",
+      "required": true
+    }
+  },
+  "POST /cookbook/extract": {
+    "url": {
+      "maxLength": 1024,
+      "format": "uri",
+      "type": "string"
+    },
+    "html": {
+      "format": "binary",
+      "type": "string"
+    }
+  },
+  "GET /cookbook/urls": {}
+}
